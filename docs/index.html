@@ -1,460 +1,350 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Emily Wisner's software development and Computer Information Systems portfolio.">
-  <title>Emily Wisner | Developer Portfolio</title>
-
+  <meta name="description" content="Emily Wisner's Computer Information Systems portfolio featuring software development and web projects.">
+  <title>Emily Wisner | Software Developer Portfolio</title>
   <style>
     :root {
-      --background: #0b0715;
-      --surface: #171027;
-      --surface-light: #211638;
-      --purple: #a78bfa;
-      --pink: #e879f9;
-      --text: #f5f3ff;
-      --muted: #c4b5d9;
-      --border: rgba(167, 139, 250, 0.25);
+      --bg: #100d1d;
+      --panel: #1d1830;
+      --accent: #d58aff;
+      --pink: #f2a6d8;
+      --text: #f7f2fc;
+      --muted: #c5b9d2;
     }
 
     * {
       box-sizing: border-box;
-      scroll-behavior: smooth;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--background);
+      font-family: Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.7;
     }
 
     a {
-      color: var(--purple);
+      color: var(--accent);
       text-decoration: none;
     }
 
     a:hover {
       color: var(--pink);
+      text-decoration: underline;
+    }
+
+    header {
+      text-align: center;
+      padding: 75px 20px 55px;
+      background: linear-gradient(135deg, #211438, #3a1d50, #171126);
+    }
+
+    header h1 {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .tagline {
+      color: var(--pink);
+      margin-top: 12px;
     }
 
     nav {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 15px;
-      padding: 20px 7%;
-      background: rgba(11, 7, 21, 0.96);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      font-size: 1.15rem;
-      font-weight: bold;
-      color: var(--text);
+      gap: 22px;
+      padding: 17px;
+      background: #191328;
     }
 
     nav a {
-      margin-left: 15px;
-      font-size: 0.9rem;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 90px 20px 75px;
-      background:
-        radial-gradient(ellipse at top, #38205e 0%, #160d29 45%, #0b0715 80%);
-    }
-
-    .eyebrow {
-      color: var(--pink);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 0.8rem;
+      color: var(--text);
       font-weight: bold;
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 8vw, 4.5rem);
-      line-height: 1.15;
-      margin: 15px 0;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, #c4b5fd, #e879f9);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 20px auto;
-      color: var(--muted);
-      font-size: 1.1rem;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 30px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 8px;
-      background: linear-gradient(100deg, #8b5cf6, #c026d3);
-      color: white;
-      font-weight: bold;
-    }
-
-    .button:hover {
-      color: white;
-      opacity: 0.9;
-    }
-
-    .button-outline {
-      border: 1px solid var(--purple);
-      background: transparent;
     }
 
     main {
       max-width: 1100px;
       margin: auto;
-      padding: 30px 22px;
+      padding: 35px 20px;
     }
 
     section {
-      padding: 45px 0;
-      scroll-margin-top: 25px;
+      margin-bottom: 55px;
     }
 
-    .section-heading {
-      margin-bottom: 25px;
+    h2 {
+      color: var(--pink);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #49335e;
+      padding-bottom: 8px;
     }
 
-    .section-heading h2 {
-      font-size: 2rem;
-      margin-bottom: 5px;
+    .about, .project, .education-card {
+      background: var(--panel);
+      border: 1px solid #39294b;
+      border-radius: 12px;
+      padding: 22px;
     }
 
-    .section-heading p {
-      color: var(--muted);
-      margin-top: 0;
-    }
-
-    .card-grid {
+    .project-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
 
-    .card {
-      background: linear-gradient(145deg, var(--surface-light), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      transition: transform 0.2s, border-color 0.2s;
+    .project h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--purple);
-    }
-
-    .card h3 {
-      margin-top: 0;
-      color: var(--text);
-    }
-
-    .card p {
+    .project p {
       color: var(--muted);
+      margin-bottom: 12px;
     }
 
-    .tag {
-      display: inline-block;
-      margin: 4px 4px 4px 0;
-      padding: 4px 9px;
-      border-radius: 5px;
-      background: #33234c;
-      color: #e9d5ff;
-      font-size: 0.78rem;
+    .project-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      font-weight: bold;
     }
 
-    .skill-list {
+    .skills {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .skill {
-      padding: 10px 15px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 8px;
+    .skills span {
+      background: #302342;
+      color: var(--pink);
+      border: 1px solid #614277;
+      border-radius: 20px;
+      padding: 8px 14px;
     }
 
-    .highlight {
-      color: #e9d5ff;
-      font-weight: bold;
-    }
-
-    .contact-card {
-      text-align: center;
-      background: linear-gradient(145deg, #291743, #171027);
-      border: 1px solid var(--border);
-      padding: 35px 20px;
-      border-radius: 16px;
+    .education-card p {
+      color: var(--muted);
+      margin-bottom: 8px;
     }
 
     footer {
       text-align: center;
-      padding: 25px 15px;
-      border-top: 1px solid var(--border);
+      padding: 30px 15px;
+      background: #191328;
       color: var(--muted);
-      font-size: 0.85rem;
     }
 
     @media (max-width: 600px) {
+      header {
+        padding: 55px 15px;
+      }
+
       nav {
-        justify-content: center;
-        text-align: center;
-      }
-
-      nav a {
-        display: inline-block;
-        margin: 5px 7px;
-      }
-
-      .hero {
-        padding: 65px 18px;
-      }
-
-      main {
-        padding: 15px 18px;
-      }
-
-      section {
-        padding: 30px 0;
+        gap: 12px;
       }
     }
   </style>
-
 </head>
 
 <body>
 
-  <nav>
-    <a class="logo" href="#home">EW<span class="gradient-text">.</span> Portfolio</a>
-    <div>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
+<header>
+  <h1>Emily Wisner</h1>
+  <p>Computer Information Systems Graduate</p>
+  <p class="tagline">Aspiring Software Developer | Web Development | Application Development</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about">
+      <p>
+        I am a Magna Cum Laude Computer Information Systems graduate
+        from West Texas A&M University with a passion for technology,
+        software development, and creating practical digital solutions.
+      </p>
+      <p>
+        My experience includes academic and independent projects involving
+        web development, application development, programming, and AI tools.
+        I especially enjoy front-end development and designing user-friendly
+        websites and applications.
+      </p>
+      <p>
+        I am continuing to expand my full-stack development skills and
+        looking for opportunities to contribute, learn, and grow as a
+        software developer.
+      </p>
     </div>
-  </nav>
+  </section>
 
-  <header class="hero" id="home">
-    <div class="eyebrow">Computer Information Systems Graduate</div>
-    <h1>Hi, I'm Emily<br><span class="gradient-text">Wisner.</span></h1>
-    <p>
-      Aspiring Software Developer passionate about technology,
-      problem-solving, and building useful applications.
-      I'm ready to bring my technical skills and enthusiasm
-      to a professional team.
-    </p>
-    <div class="buttons">
-      <a class="button" href="#projects">Explore My Projects</a>
-      <a class="button button-outline"
-         href="https://www.linkedin.com/in/emily-wisner-4aa459254"
-         target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills">
+      <span>C#</span>
+      <span>Python</span>
+      <span>Kotlin</span>
+      <span>JavaScript</span>
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>SQL</span>
+      <span>ASP.NET Core</span>
+      <span>Razor Pages</span>
+      <span>Entity Framework Core</span>
+      <span>SQLite</span>
+      <span>Android Studio</span>
+      <span>Jetpack Compose</span>
+      <span>Streamlit</span>
+      <span>Git & GitHub</span>
+      <span>Visual Studio</span>
+      <span>VS Code</span>
     </div>
-  </header>
+  </section>
 
-  <main>
+  <section id="projects">
+    <h2>Featured Projects</h2>
 
-```
-<section id="about">
-  <div class="section-heading">
-    <h2>About <span class="gradient-text">Me</span></h2>
-    <p>A little about my background and goals.</p>
-  </div>
-  <div class="card">
-    <p>
-      I am a Computer Information Systems graduate from West Texas A&M
-      University, where I graduated <span class="highlight">Magna Cum Laude</span>.
-      I also earned an associate degree in Accounting, graduating
-      Magna Cum Laude.
-    </p>
-    <p>
-      My studies and independent projects have helped me develop skills
-      in programming, web development, databases, and problem-solving.
-      I enjoy learning new technologies, building applications, and
-      collaborating with others.
-    </p>
-    <p>
-      I am seeking an opportunity in software development or information
-      technology where I can continue learning and contribute to a team.
-    </p>
-  </div>
-</section>
+    <div class="project-grid">
 
-<section id="skills">
-  <div class="section-heading">
-    <h2>Technical <span class="gradient-text">Skills</span></h2>
-    <p>Technologies I've studied and worked with.</p>
-  </div>
-  <div class="skill-list">
-    <span class="skill">C#</span>
-    <span class="skill">Python</span>
-    <span class="skill">JavaScript</span>
-    <span class="skill">HTML5</span>
-    <span class="skill">CSS3</span>
-    <span class="skill">SQL</span>
-    <span class="skill">ASP.NET Core</span>
-    <span class="skill">Razor Pages</span>
-    <span class="skill">Entity Framework Core</span>
-    <span class="skill">SQLite</span>
-    <span class="skill">Git & GitHub</span>
-    <span class="skill">Visual Studio</span>
-    <span class="skill">AI Tools</span>
-  </div>
-</section>
+      <article class="project">
+        <h3>EMS Gems Jewelry Store</h3>
+        <p>
+          An independently developed e-commerce-style application built
+          with C#, ASP.NET Core Razor Pages, Entity Framework Core, and SQLite.
+          Features include product browsing, product management, search,
+          sorting, reviews, and a session-based shopping cart.
+          Checkout is a demonstration feature; no real payments are processed.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/Emilyfay51/ems-gems-jewelry-store" target="_blank" rel="noopener">View Repository</a>
+        </div>
+      </article>
 
-<section id="projects">
-  <div class="section-heading">
-    <h2>Featured <span class="gradient-text">Projects</span></h2>
-    <p>A selection of my development and technical work.</p>
-  </div>
+      <article class="project">
+        <h3>FitGenie</h3>
+        <p>
+          A fitness planning application built with HTML, CSS, and JavaScript.
+          Includes workout planning, fitness estimates, hydration guidance,
+          and progress tracking with browser-based local storage.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/Emilyfay51/fitgenie" target="_blank" rel="noopener">View Repository</a>
+        </div>
+      </article>
 
-  <div class="card-grid">
+      <article class="project">
+        <h3>Gemini AI Chatbot</h3>
+        <p>
+          A Python and Streamlit chatbot project using the Google Gemini API.
+          Developed as an academic project to explore conversational AI
+          and interactive application development.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/Emilyfay51/gemini-chatbot-streamlit" target="_blank" rel="noopener">View Repository</a>
+        </div>
+      </article>
 
-    <article class="card">
-      <h3>💎 EMS Gems Jewelry Store</h3>
-      <p>
-        An independent jewelry storefront project built with ASP.NET Core
-        Razor Pages, Entity Framework Core, and SQLite. Demonstrates
-        web application development and data management.
-      </p>
-      <span class="tag">C#</span>
-      <span class="tag">ASP.NET Core</span>
-      <span class="tag">SQLite</span>
-      <p>
-        
-<a href="https://github.com/Emilyfay51/ems-gems-jewelry-store"
-   target="_blank" rel="noopener noreferrer">View Repository →</a>
+      <article class="project">
+        <h3>BuffBites</h3>
+        <p>
+          An Android food ordering application developed with Kotlin
+          and Jetpack Compose. Explores restaurant and menu selection,
+          order summaries, application state, and tax calculations.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/Emilyfay51/BuffBites2" target="_blank" rel="noopener">View Repository</a>
+        </div>
+      </article>
 
-      </p>
-    </article>
+      <article class="project">
+        <h3>DoomNews2</h3>
+        <p>
+          An Android news-reader application built with Kotlin and
+          Jetpack Compose. Demonstrates mobile interface design and
+          displaying locally supplied sample news content.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/Emilyfay51/DoomNews2" target="_blank" rel="noopener">View Repository</a>
+        </div>
+      </article>
 
-  ```
-    <article class="card">
-      <h3>🍔 BuffBites2 — Food & Restaurant Application</h3>
-      <p>
-        An independent food and restaurant application project.
-        Explore the application to learn more about its features
-        and implementation.
-      </p>
-      <span class="tag">Application Development</span>
-      <span class="tag">Web Development</span>
-      <p>
-        <a href="https://github.com/Emilyfay51/BuffBites2"
-           target="_blank" rel="noopener noreferrer">View Repository →</a>
-      </p>
-    </article>
-```
+      <article class="project">
+        <h3>AI-Assisted Webpage</h3>
+        <p>
+          A front-end webpage exercise using HTML, CSS, Bootstrap,
+          and JavaScript to create an email settings and preferences interface.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com/Emilyfay51/AI-assisted-Webpage" target="_blank" rel="noopener">View Repository</a>
+        </div>
+      </article>
 
+      <article class="project">
+        <h3>SIPA AI Policy Assistant</h3>
+        <p>
+          An academic team project exploring an AI-powered assistant
+          for internal policy documents. My contributions included
+          implementation documentation and work on selected product backlog items.
+        </p>
+        <p><em>Team project — not a public GitHub repository.</em></p>
+      </article>
 
-    <article class="card">
-      <h3>🤖 SIPA AI Policy Assistant</h3>
-      <p>
-        A team project involving an AI-assisted internal policy
-        question-answering system. My contributions included work
-        on retrieval strategy, implementation documentation, and
-        user interface requirements.
-      </p>
-      <span class="tag">AI</span>
-      <span class="tag">Ollama</span>
-      <span class="tag">Team Project</span>
-      <p>
-        Add your team's repository or approved project documentation
-        link here if it is publicly accessible.
-      </p>
-    </article>
-
-    
-
-    <article class="card">
-      <h3>🌐 AI-Assisted Webpage</h3>
-      <p>
-        A web development project exploring HTML, CSS, and the use
-        of AI-assisted tools during webpage creation and editing.
-      </p>
-      <span class="tag">HTML</span>
-      <span class="tag">CSS</span>
-      <span class="tag">Web Development</span>
-      <p>
-        <a href="https://github.com/Emilyfay51/AI-assisted-Webpage"
-           target="_blank" rel="noopener noreferrer">View Repository →</a>
-      </p>
-    </article>
-
-  </div>
-</section>
-
-<section id="education">
-  <div class="section-heading">
-    <h2>Education & <span class="gradient-text">Achievements</span></h2>
-  </div>
-  <div class="card-grid">
-    <article class="card">
-      <h3>Bachelor's Degree</h3>
-      <p>Computer Information Systems</p>
-      <p>West Texas A&M University</p>
-      <p class="highlight">Graduated Magna Cum Laude</p>
-    </article>
-    <article class="card">
-      <h3>Associate Degree</h3>
-      <p>Accounting</p>
-      <p>Kaplan University</p>
-      <p class="highlight">Graduated Magna Cum Laude</p>
-    </article>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="contact-card">
-    <h2>Let's <span class="gradient-text">Connect</span></h2>
-    <p>
-      I'm interested in entry-level software development and IT
-      opportunities, including remote positions.
-    </p>
-    <div class="buttons">
-      <a class="button"
-         href="https://www.linkedin.com/in/emily-wisner-4aa459254"
-         target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
-      <a class="button button-outline"
-         href="https://github.com/Emilyfay51"
-         target="_blank" rel="noopener noreferrer">GitHub Profile</a>
     </div>
-  </div>
-</section>
-```
+  </section>
 
-  </main>
+  <section id="education">
+    <h2>Education</h2>
+    <div class="education-card">
+      <h3>West Texas A&M University</h3>
+      <p>Bachelor's Degree in Computer Information Systems</p>
+      <p>Graduated Magna Cum Laude</p>
+      <br>
+      <h3>Associate Degree in Accounting</h3>
+      <p>Graduated Magna Cum Laude</p>
+    </div>
+  </section>
 
-  <footer>
-    © 2026 Emily Wisner | Developer Portfolio
-  </footer>
+  <section id="contact">
+    <h2>Connect With Me</h2>
+    <div class="about">
+      <p>GitHub:
+        <a href="https://github.com/Emilyfay51" target="_blank" rel="noopener">github.com/Emilyfay51</a>
+      </p>
+      <p>LinkedIn:
+        <a href="https://www.linkedin.com/in/emily-wisner-4aa459254" target="_blank" rel="noopener">View My LinkedIn Profile</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Emily Wisner | Software Developer Portfolio</p>
+</footer>
 
 </body>
 </html>
-
